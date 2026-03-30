@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="notebook--page">notebook &amp; page</h1>
+<pre><code>&lt;form&gt;
+    &lt;sheet&gt;
+
+        &lt;group&gt;
+            &lt;field name="name"/&gt;
+            &lt;field name="age"/&gt;
+        &lt;/group&gt;
+
+        &lt;notebook&gt;
+
+            &lt;page string="Contact Info"&gt;
+                &lt;group&gt;
+                    &lt;field name="phone"/&gt;
+                    &lt;field name="email"/&gt;
+                &lt;/group&gt;
+            &lt;/page&gt;
+
+            &lt;page string="Address"&gt;
+                &lt;group&gt;
+                    &lt;field name="city"/&gt;
+                    &lt;field name="country"/&gt;
+                &lt;/group&gt;
+            &lt;/page&gt;
+
+        &lt;/notebook&gt;
+
+    &lt;/sheet&gt;
+&lt;/form&gt;
+</code></pre>
+<p>4️⃣ One2many inside Notebook</p>
+<pre><code>&lt;notebook&gt;
+
+    &lt;page string="Patients"&gt;
+
+        &lt;field name="patient_ids"&gt;
+            &lt;tree editable="bottom"&gt;
+                &lt;field name="name"/&gt;
+                &lt;field name="age"/&gt;
+            &lt;/tree&gt;
+        &lt;/field&gt;
+
+    &lt;/page&gt;
+
+&lt;/notebook&gt;
+</code></pre>
+</div>
+</body>
+
+</html>

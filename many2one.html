@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="many2one">many2one</h1>
+<p><strong>1️⃣ Basic Syntax</strong></p>
+<pre><code>doctor_id = fields.Many2one('hospital.doctor', string="Doctor")
+</code></pre>
+<p>Part</p>
+<p><strong>Meaning</strong></p>
+<p><code>fields.Many2one</code>      ------------------- &gt;        relation type</p>
+<p><code>'hospital.doctor'</code>------------------------&gt;     target model</p>
+<p><code>string</code>--------------------------------------&gt;      field label</p>
+<p><strong>2️⃣ Full Example</strong><br>
+<strong>Doctor Model</strong></p>
+<pre><code>from odoo import models, fields
+
+class HospitalDoctor(models.Model):
+    _name = "hospital.doctor"
+
+    name = fields.Char(string="Doctor Name")
+</code></pre>
+<p><strong>Patient Model</strong></p>
+<pre><code>class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+
+    name = fields.Char(string="Patient Name")
+
+    doctor_id = fields.Many2one(
+        'hospital.doctor',
+        string="Doctor"
+    )
+</code></pre>
+<p><strong>3️⃣ XML Form View</strong></p>
+<pre><code>&lt;field name="doctor_id"/&gt;
+</code></pre>
+<p><strong>4️⃣ Important Parameters (Rules)</strong><br>
+Many2one ব্যবহার করার সময় কিছু গুরুত্বপূর্ণ parameter থাকে।<br>
+1️⃣ <code>required</code></p>
+<pre><code>doctor_id = fields.Many2one(
+    'hospital.doctor',
+    string="Doctor",
+    required=True
+)
+</code></pre>
+<p>👉 Doctor select করা <strong>mandatory</strong> হবে।</p>
+<h3 id="️⃣-ondelete">2️⃣ <code>ondelete</code></h3>
+<p>এটি খুব গুরুত্বপূর্ণ।</p>
+<pre><code>doctor_id = fields.Many2one(
+    'hospital.doctor',
+    ondelete="cascade"
+)
+</code></pre>
+<p><strong>Option</strong> ---------------------------------------------&gt; <strong>Meaning</strong></p>
+<p>cascade  ---------------------------&gt; parent delete হলে child delete হবে</p>
+<p>set null -----------------------------&gt; relation null হবে</p>
+<p>restrict -----------------------------&gt; delete block করবে</p>
+<pre><code>doctor_id = fields.Many2one(
+    'hospital.doctor',
+    ondelete='restrict'
+)
+</code></pre>
+<p>Doctor delete করা যাবে না যদি patient থাকে।<br>
+5️⃣ <code>index</code></p>
+<pre><code>doctor_id = fields.Many2one(
+    'hospital.doctor',
+    index=True
+)
+</code></pre>
+<p>👉 search fast হবে।</p>
+</div>
+</body>
+
+</html>

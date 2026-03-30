@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="readonly">readonly</h1>
+<p>শুধু read করা যাবে কিন্তু write করা যাবে না</p>
+<p><strong>2️⃣ Python Model এ <code>readonly</code></strong></p>
+<pre><code>from odoo import models, fields
+
+class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+
+    name = fields.Char(string="Name")
+    patient_code = fields.Char(string="Patient Code", readonly=True)
+</code></pre>
+<p><strong>3️⃣ XML View এ <code>readonly</code></strong></p>
+<pre><code>&lt;field name="patient_code" readonly="1"/&gt;
+</code></pre>
+<p><strong>4️⃣ Dynamic <code>readonly</code> (attrs)</strong><br>
+Condition অনুযায়ী readonly করা যায়।</p>
+<pre><code>&lt;field name="amount" attrs="{'readonly':[('state','=','done')]}"/&gt;
+</code></pre>
+<p>👉</p>
+<ul>
+<li>state = done হলে field edit করা যাবে না</li>
+<li></li>
+</ul>
+<p><strong>5️⃣ Example (Order Status)</strong></p>
+<pre><code>&lt;field name="state" readonly="1"/&gt;
+</code></pre>
+<p>👉 user status change করতে পারবে না।</p>
+<p><strong>6️⃣ Computed Field</strong><br>
+Computed field সাধারণত readonly হয়।</p>
+<pre><code>total = fields.Float(
+    compute="_compute_total",
+    readonly=True
+)
+</code></pre>
+<p><strong>7️⃣ Important Difference</strong><br>
+Attribute-------------------------------Meaning</p>
+<p><code>readonly</code>----------------------------field visible কিন্তু edit করা যাবে না</p>
+<p><code>invisible</code>---------------------------field দেখা যাবে না</p>
+<p><code>required</code>----------------------------field fill করা mandatory</p>
+</div>
+</body>
+
+</html>

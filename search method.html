@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="search-method">search method</h1>
+<p>Odoo-তে <strong><code>search()</code> method</strong> ব্যবহার করা হয় <strong>database থেকে record খুঁজে (read) বের করার জন্য</strong>।</p>
+<p>1️⃣ <code>search()</code> কী করে<br>
+<code>search()</code> <strong>database থেকে record find করে domain condition অনুযায়ী</strong>।</p>
+<p>2️⃣ Basic Syntax</p>
+<pre><code>records = self.env['model.name'].search(domain)
+</code></pre>
+<p>Example:</p>
+<pre><code>patients = self.env['hospital.patient'].search([])
+</code></pre>
+<p>Explanation:<br>
+part ---------------------------------------&gt; meaning<br>
+self.env -----------------------------------&gt; Odoo environment<br>
+‘hospital.patient’ -------------------------&gt; model name<br>
+search([]) ----------------------------------&gt; empty domain → all records</p>
+<p>3️⃣ Example 1 — Get All Records</p>
+<pre><code>patients = self.env['hospital.patient'].search([])
+</code></pre>
+<p>Result:</p>
+<pre><code>Rahim
+Karim
+Jamal
+</code></pre>
+<p>4️⃣ Example 2 — Domain Filter<br>
+Find patient whose age = 25</p>
+<pre><code>patients = self.env['hospital.patient'].search([
+    ('age', '=', 25)
+])
+</code></pre>
+<p>5️⃣ Example 3 — Multiple Condition</p>
+<pre><code>patients = self.env['hospital.patient'].search([
+    ('age', '&gt;', 20),
+    ('city', '=', 'Dhaka')
+])
+</code></pre>
+<p>Meaning:</p>
+<pre><code>Age &gt; 20 AND city = Dhaka
+</code></pre>
+<p>6️⃣ Example 4 — Limit</p>
+<pre><code>patients = self.env['hospital.patient'].search([], limit=5)
+</code></pre>
+<p>Result:</p>
+<pre><code>Only first 5 records
+</code></pre>
+<p>7️⃣ Example 5 — Order</p>
+<pre><code>patients = self.env['hospital.patient'].search([], order="age desc")
+</code></pre>
+<p>Result:</p>
+<pre><code>Highest age first
+</code></pre>
+<p>8️⃣ Example 6 — Loop Records</p>
+<pre><code>patients = self.env['hospital.patient'].search([])
+
+for patient in patients:
+    print(patient.name)
+</code></pre>
+<p>11️⃣ Important Difference<br>
+Method-------------------------------------Use<br>
+<code>search()</code>---------------------------------find records<br>
+<code>browse()</code>---------------------------------get record by id<br>
+<code>search_count()</code>-------------------------count records</p>
+</div>
+</body>
+
+</html>

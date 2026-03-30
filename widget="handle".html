@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="widgethandle"><code>widget="handle"</code></h1>
+<p>Odoo-তে <strong><code>widget="handle"</code></strong> ব্যবহার করা হয় <strong>list (tree) view-এ record drag-and-drop করে order change করার জন্য</strong>।<br>
+মানে user mouse দিয়ে record <strong>drag করে উপরে বা নিচে সরাতে পারবে</strong>, এবং সেই অনুযায়ী <strong>sequence field update হবে</strong>।<br>
+এটি <strong>Odoo</strong>-এর list view UI feature।</p>
+<p>1️⃣ কেন <code>widget="handle"</code> ব্যবহার করা হয়<br>
+ধরুন আপনার list view আছে:</p>
+<p>ধরুন আপনার list view আছে:<br>
+Name--------------------------------------Sequence<br>
+Task A--------------------------------------1<br>
+Task B---------------------------------------2<br>
+Task C---------------------------------------3<br>
+আপনি চাইছেন user <strong>Task B কে drag করে Task A এর উপরে নিতে পারে</strong>।</p>
+<p>এটি করার জন্য <code>widget="handle"</code> ব্যবহার করা হয়।</p>
+<pre><code>class Task(models.Model):
+    _name = "project.task.custom"
+    _order = "sequence"
+
+    name = fields.Char()
+    sequence = fields.Integer(default=10)
+</code></pre>
+<p>xml</p>
+<pre><code>&lt;tree&gt;
+    &lt;field name="sequence" widget="handle"/&gt;
+    &lt;field name="name"/&gt;
+&lt;/tree&gt;
+</code></pre>
+</div>
+</body>
+
+</html>

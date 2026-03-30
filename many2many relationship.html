@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="many2many-relationship">many2many relationship</h1>
+<p>Odoo-তে <strong>Many2many</strong> relationship ব্যবহার করা হয় যখন <strong>একটি record অনেক record-এর সাথে সম্পর্ক রাখতে পারে এবং অন্য পাশ থেকেও একইভাবে অনেক record থাকতে পারে</strong>।</p>
+<p>2️⃣ Full Example<br>
+Course Model</p>
+<pre><code>from odoo import models, fields
+
+class Course(models.Model):
+    _name = "school.course"
+
+    name = fields.Char(string="Course Name")
+</code></pre>
+<p>Student Model</p>
+<pre><code>from odoo import models, fields
+
+class Student(models.Model):
+    _name = "school.student"
+
+    name = fields.Char(string="Student Name")
+
+    course_ids = fields.Many2many(
+        'school.course',
+        string="Courses"
+    )
+</code></pre>
+<p>3️⃣ XML View</p>
+<pre><code>&lt;field name="course_ids"/&gt;
+</code></pre>
+<p>10️⃣ Useful Widgets<br>
+Many2many fields UI উন্নত করার জন্য widgets ব্যবহার করা যায়:</p>
+<pre><code>&lt;field name="course_ids" widget="many2many_tags"/&gt;
+</code></pre>
+</div>
+</body>
+
+</html>

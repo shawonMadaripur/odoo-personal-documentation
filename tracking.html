@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="tracking">Tracking</h1>
+<p>1️⃣ Tracking ব্যবহার করার ধাপ<br>
+Step 1 — Model এ <code>mail.thread</code> inherit করতে হবে</p>
+<pre><code>from odoo import models, fields
+
+class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+    _inherit = ["mail.thread", "mail.activity.mixin"]
+
+    name = fields.Char(string="Name", tracking=True)
+    age = fields.Integer(string="Age", tracking=True)
+</code></pre>
+<p>2️⃣ Form View এ chatter add করতে হবে</p>
+<pre><code>&lt;form&gt;
+    &lt;sheet&gt;
+        &lt;group&gt;
+            &lt;field name="name"/&gt;
+            &lt;field name="age"/&gt;
+        &lt;/group&gt;
+    &lt;/sheet&gt;
+
+    &lt;div class="oe_chatter"&gt;
+        &lt;field name="message_follower_ids"/&gt;
+        &lt;field name="message_ids"/&gt;
+    &lt;/div&gt;
+&lt;/form&gt;
+</code></pre>
+</div>
+</body>
+
+</html>

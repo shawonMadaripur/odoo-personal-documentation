@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="compute_display_name">_compute_display_name</h1>
+<p>3️⃣ Step 2 — Compute Field Create করা</p>
+<pre><code>from odoo import models, fields, api
+
+class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+    _rec_name = "display_name"
+
+    name = fields.Char(string="First Name")
+    last_name = fields.Char(string="Last Name")
+    age = fields.Integer(string="Age")
+
+    display_name = fields.Char(string="Display Name", compute="_compute_display_name")
+</code></pre>
+<p>4️⃣ Step 3 — Compute Method</p>
+<pre><code>@api.depends('name', 'last_name', 'age')
+def _compute_display_name(self):
+    for rec in self:
+        rec.display_name = f"{rec.name or ''} {rec.last_name or ''} ({rec.age or 'N/A'})"
+</code></pre>
+<p>এখন এই model যদি relationship হিসেবে কোথও ব্যবহার করে তখন _compute_display_name দেখা যাবে।</p>
+</div>
+</body>
+
+</html>

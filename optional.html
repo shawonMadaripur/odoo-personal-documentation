@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="optional">Optional</h1>
+<p>Odoo-তে <strong><code>optional</code></strong> সাধারণত <strong>tree (list) view</strong>-এর field এ ব্যবহার করা হয়। এর কাজ হলো <strong>column default ভাবে দেখাবে নাকি লুকানো থাকবে তা নিয়ন্ত্রণ করা</strong>।</p>
+<pre><code>&lt;tree&gt;  
+&lt;field  name="name"/&gt;  
+&lt;field  name="email"  optional="show"/&gt;  
+&lt;field  name="phone"  optional="hide"/&gt;  
+&lt;/tree&gt;
+</code></pre>
+<h3 id="এখানে-কি-হবে">এখানে কি হবে</h3>
+<ul>
+<li>
+<p><strong>name</strong> → সবসময় দেখাবে</p>
+</li>
+<li>
+<p><strong>email</strong> → default দেখাবে কিন্তু user hide করতে পারবে</p>
+</li>
+<li>
+<p><strong>phone</strong> → default hide থাকবে কিন্তু user চাইলে show করতে পারবে</p>
+</li>
+</ul>
+</div>
+</body>
+
+</html>

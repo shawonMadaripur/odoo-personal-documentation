@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="compute-field">Compute Field</h1>
+<p>1️⃣ Compute Field কী?<br>
+<strong>Compute field</strong> হলো <strong>একটি field যার value automatically calculate হয়</strong> অন্য field-এর উপর ভিত্তি করে।</p>
+<ul>
+<li>
+<p>এটি <strong>database এ save করা optional</strong> (<code>store=True</code>)</p>
+</li>
+<li>
+<p>Mostly <strong>@api.depends</strong> decorator দিয়ে ব্যবহার করা হয়</p>
+</li>
+</ul>
+<pre><code>field_name = fields.Char(compute="_compute_method_name", string="Field Label", store=True)
+</code></pre>
+<p>3️⃣ Example 1: Patient Full Name</p>
+<pre><code>from odoo import models, fields, api
+
+class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+
+    first_name = fields.Char(string="First Name")
+    last_name = fields.Char(string="Last Name")
+    full_name = fields.Char(string="Full Name", compute="_compute_full_name", store=True)
+
+    @api.depends('first_name', 'last_name')
+    def _compute_full_name(self):
+        for rec in self:
+            rec.full_name = f"{rec.first_name or ''} {rec.last_name or ''}"
+</code></pre>
+<p><strong>Explanation:</strong></p>
+<ul>
+<li>
+<p><code>@api.depends('first_name','last_name')</code> → কোন field change হলে auto compute হবে</p>
+</li>
+<li>
+<p><code>rec.full_name</code> → compute value assign করা হলো</p>
+</li>
+</ul>
+<p>4️⃣ Example 2: Total Price (Order Line)</p>
+<pre><code>class SaleOrderLine(models.Model):
+    _name = "sale.order.line"
+
+    price_unit = fields.Float(string="Unit Price")
+    quantity = fields.Integer(string="Quantity")
+    total_price = fields.Float(string="Total", compute="_compute_total_price", store=True)
+
+    @api.depends('price_unit', 'quantity')
+    def _compute_total_price(self):
+        for line in self:
+            line.total_price = line.price_unit * line.quantity
+</code></pre>
+</div>
+</body>
+
+</html>

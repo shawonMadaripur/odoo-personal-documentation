@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="on-delete-policy">on delete policy</h1>
+<p>Odoo-তে <strong><code>ondelete</code> policy</strong> ব্যবহার করা হয় <strong>Many2one relationship-এ</strong>, যাতে নির্ধারণ করা যায় <strong>parent record delete হলে child record-এর সাথে কী হবে</strong>।</p>
+<p>2️⃣ Basic Syntax</p>
+<pre><code>doctor_id = fields.Many2one(
+    'hospital.doctor',
+    string="Doctor",
+    ondelete="cascade"
+)
+</code></pre>
+<p>4️⃣ Example 1 — Cascade<br>
+parent delete হলে child record-ও delete হবে</p>
+<pre><code>doctor_id = fields.Many2one(
+    'hospital.doctor',
+    ondelete='cascade'
+)
+</code></pre>
+<p>5️⃣ Example 2 — Set Null<br>
+parent delete হলে child field null হবে</p>
+<pre><code>doctor_id = fields.Many2one(
+    'hospital.doctor',
+    ondelete='set null'
+)
+</code></pre>
+<p>6️⃣ Example 3 — Restrict<br>
+parent delete করা যাবে না</p>
+<pre><code>doctor_id = fields.Many2one(
+    'hospital.doctor',
+    ondelete='restrict'
+)
+</code></pre>
+<p>7️⃣ Example 4 — Set Default<br>
+parent delete হলে default value set হবে</p>
+<pre><code>doctor_id = fields.Many2one(
+    'hospital.doctor',
+    ondelete='set default'
+)
+</code></pre>
+<p>Odoo-তে <strong><code>ondelete</code> সবসময় child model-এর <code>Many2one</code> field-এ ব্যবহার করা হয়</strong>, parent model-এ নয়।<br>
+2️⃣ Correct Example<br>
+Parent Model</p>
+<pre><code>class HospitalDoctor(models.Model):
+    _name = "hospital.doctor"
+
+    name = fields.Char(string="Doctor Name")
+    
+</code></pre>
+<p>Child Model</p>
+<pre><code>class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+
+    name = fields.Char(string="Patient Name")
+
+    doctor_id = fields.Many2one(
+        'hospital.doctor',
+        string="Doctor",
+        ondelete='cascade'
+    )
+</code></pre>
+</div>
+</body>
+
+</html>

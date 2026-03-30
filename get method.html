@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="get-method">get method</h1>
+<p>Odoo-তে <strong><code>get()</code> method</strong> সাধারণত <strong>Python dictionary থেকে safely value নেওয়ার জন্য</strong> ব্যবহার করা হয়।</p>
+<p><code>Syntax:</code></p>
+<pre><code>dictionary.get(key, default_value)
+</code></pre>
+<p>part --------------------------------&gt; meaning<br>
+key ---------------------------------&gt; dictionary key<br>
+default_value ---------------------&gt; key না থাকলে return হবে</p>
+<p>3️⃣ Key না থাকলে</p>
+<pre><code>print(vals.get('email'))
+</code></pre>
+<p>Result:</p>
+<pre><code>none
+</code></pre>
+<p>4️⃣ Default Value Example</p>
+<pre><code>print(vals.get('email', 'Not Provided'))
+</code></pre>
+<p>Result:</p>
+<pre><code>Not Provided
+</code></pre>
+<p>5️⃣ Odoo Example in <code>create()</code></p>
+<pre><code>@api.model
+def create(self, vals):
+
+    age = vals.get('age', 0)
+
+    if age &lt; 0:
+        raise UserError("Age cannot be negative!")
+
+    return super().create(vals)
+</code></pre>
+<p>6️⃣ Example with Name</p>
+<pre><code>@api.model
+def create(self, vals):
+
+    if not vals.get('name'):
+        raise UserError("Name is required!")
+
+    return super().create(vals)
+</code></pre>
+<p>7️⃣ Why <code>get()</code> use করা হয়<br>
+যদি আমরা লিখি:</p>
+<pre><code>vals['age']
+</code></pre>
+<p>আর <code>age</code> না থাকে → <strong>KeyError</strong> হবে।<br>
+কিন্তু:</p>
+<pre><code>vals.get('age')
+</code></pre>
+<p>→ error হবে না।</p>
+</div>
+</body>
+
+</html>

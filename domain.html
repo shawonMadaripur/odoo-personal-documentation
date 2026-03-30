@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="domain">domain</h1>
+<p>Odoo-তে <strong><code>domain</code></strong> ব্যবহার করা হয় <strong>records filter করার জন্য</strong>।</p>
+<p><strong>1️⃣ কেন <code>domain</code> ব্যবহার করা হয়</strong><br>
+ধরুন আপনার কাছে 100 জন doctor আছে, কিন্তু আপনি চান <strong>শুধু active doctor দেখাতে</strong>।</p>
+<p>তখন <code>domain</code> ব্যবহার করা হয়।</p>
+<p>👉 Without domain</p>
+<ul>
+<li>সব doctor দেখাবে</li>
+</ul>
+<p>👉 With domain</p>
+<ul>
+<li>শুধু filtered doctor দেখাবে</li>
+</ul>
+<p><strong>2️⃣ Basic Syntax</strong></p>
+<pre><code>domain=[('field_name', 'operator', value)]
+</code></pre>
+<p>Example</p>
+<pre><code>doctor_id = fields.Many2one(
+    'hospital.doctor',
+    domain=[('active', '=', True)]
+)
+</code></pre>
+<p>👉 এখানে <strong>শুধু active doctor</strong> dropdown-এ দেখাবে।<br>
+<strong>3️⃣ XML View এ Domain</strong></p>
+<pre><code>&lt;field name="doctor_id" domain="[('active','=',True)]"/&gt;
+</code></pre>
+<p><strong>4️⃣ Domain Operators</strong><br>
+<strong>Operator</strong>--------------------------------<strong>Meaning</strong><br>
+<code>=</code> -------------------------------------------equal</p>
+<p><code>!=</code>-------------------------------------------not equal</p>
+<p><code>&gt;</code>--------------------------------------------greater</p>
+<p><code>&lt;</code>---------------------------------------------less</p>
+<p><code>in</code>--------------------------------------------value list</p>
+<p><code>not in</code>---------------------------------------exclude list</p>
+<p><code>like</code>-------------------------------------------partial match</p>
+<pre><code>domain=[('name', 'like', 'Dr')]
+</code></pre>
+<p>👉 “Dr” থাকা doctor দেখাবে।<br>
+<strong>5️⃣ Multiple Conditions</strong></p>
+<pre><code>domain=[
+    ('active','=',True),
+    ('experience','&gt;',5)
+]
+</code></pre>
+<p>👉</p>
+<ul>
+<li>
+<p>active doctor</p>
+</li>
+<li>
+<p>experience &gt; 5 years<br>
+<strong>6️⃣ OR Condition</strong></p>
+</li>
+</ul>
+<pre><code>domain=[
+    '|',
+    ('department','=','cardiology'),
+    ('department','=','neurology')
+]
+</code></pre>
+<p>👉 cardiology <strong>OR</strong> neurology doctor দেখাবে।</p>
+<p><strong>7️⃣ Domain with Many2one</strong></p>
+<pre><code>doctor_id = fields.Many2one(
+    'hospital.doctor',
+    domain=[('department_id','=',department_id)]
+)
+</code></pre>
+<p>👉 selected department অনুযায়ী doctor দেখাবে।</p>
+<p><strong>8️⃣ Domain in Search</strong></p>
+<pre><code>patients = self.env['hospital.patient'].search([
+    ('age','&gt;',18)
+])
+</code></pre>
+<p>👉 18 বছরের বেশি patient খুঁজবে।</p>
+</div>
+</body>
+
+</html>

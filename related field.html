@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="related-field"><code>related</code> field</h1>
+<p>Odoo-তে <strong><code>related</code> field</strong> ব্যবহার করা হয় <strong>অন্য model-এর field value automatically দেখানোর জন্য</strong>, নতুন করে data store না করে।</p>
+<p>2️⃣ Basic Syntax</p>
+<pre><code>field_name = fields.Char(related="relation_field.target_field", store=True)
+</code></pre>
+<p>3️⃣ Simple Example<br>
+Doctor Model</p>
+<pre><code>from odoo import models, fields
+
+class HospitalDoctor(models.Model):
+    _name = "hospital.doctor"
+
+    name = fields.Char(string="Doctor Name")
+    phone = fields.Char(string="Phone")
+</code></pre>
+<p>Patient Model</p>
+<pre><code>from odoo import models, fields
+
+class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+
+    name = fields.Char(string="Patient Name")
+
+    doctor_id = fields.Many2one('hospital.doctor', string="Doctor")
+
+    doctor_phone = fields.Char(
+        string="Doctor Phone",
+        related="doctor_id.phone",
+        store=True
+    )
+</code></pre>
+</div>
+</body>
+
+</html>

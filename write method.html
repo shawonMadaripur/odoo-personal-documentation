@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="write-method">write method</h1>
+<p>Odoo-তে <strong><code>write()</code> method</strong> ব্যবহার করা হয় <strong>existing record update করার জন্য</strong>।</p>
+<p>1️⃣ <code>write()</code> কখন কাজ করে<br>
+<code>write()</code> method run হয় যখন:</p>
+<ul>
+<li>user <strong>form view-এ existing record edit করে Save চাপায়</strong></li>
+<li>Python code থেকে <strong>record update করা হয়</strong></li>
+</ul>
+<p>2️⃣ Basic Syntax</p>
+<pre><code>def write(self, vals):
+    return super().write(vals)
+</code></pre>
+<p>3️⃣ Simple Example</p>
+<pre><code>from odoo import models
+
+class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+
+    def write(self, vals):
+
+        print("Updating record:", vals)
+
+        return super().write(vals)
+</code></pre>
+<p>4️⃣ Example 2 — Validation<br>
+ধরুন <strong>age negative হলে update হবে না</strong>।</p>
+<pre><code>from odoo.exceptions import UserError
+
+def write(self, vals):
+
+    if vals.get('age', 0) &lt; 0:
+        raise UserError("Age cannot be negative")
+
+    return super().write(vals)
+</code></pre>
+<p>5️⃣ Example 3 — Prevent Status Change</p>
+<pre><code>def write(self, vals):
+
+    for rec in self:
+        if rec.state == "done":
+            raise UserError("Completed record cannot be edited!")
+
+    return super().write(vals)
+</code></pre>
+<p>6️⃣ Important Rules<br>
+1️⃣ Always call super()</p>
+<pre><code>return super().write(vals)
+</code></pre>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="rec_name_search">_rec_name_search</h1>
+<p>Odoo-তে <strong><code>_rec_name_search</code></strong> সাধারণত ব্যবহার করা হয় <strong>Many2one field search behaviour সহজভাবে customize করার জন্য</strong>।<br>
+এটি মূলত বলে দেয় <strong>কোন কোন field দিয়ে record search করা যাবে</strong>।</p>
+<p>এটি <strong>Odoo</strong>-এর ORM configuration feature।</p>
+<h1 id="section"></h1>
+<p>1️⃣ <code>_rec_name_search</code> কেন ব্যবহার করা হয়</p>
+<p>Default behaviour:</p>
+<pre><code>Many2one dropdown → শুধু name field দিয়ে search
+</code></pre>
+<p>কিন্তু আপনি চাইতে পারেন user search করতে পারবে:</p>
+<ul>
+<li>name</li>
+<li>code</li>
+<li>phone</li>
+<li>email<br>
+এই কাজ সহজে করার জন্য <code>_rec_name_search</code> ব্যবহার করা হয়।</li>
+</ul>
+<pre><code>from odoo import models, fields
+class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+    _rec_name_search = ["name", "phone"]
+
+    name = fields.Char(string="Patient Name")
+    phone = fields.Char(string="Phone")
+</code></pre>
+</div>
+</body>
+
+</html>

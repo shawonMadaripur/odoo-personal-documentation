@@ -1,0 +1,235 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="decorator">Decorator</h1>
+<p><strong>Decorator</strong> হলো Python-এর একটি feature যা <strong>একটি function বা method-এর behaviour modify বা extend করতে ব্যবহার করা হয়</strong>, মূল function-এর code না বদলিয়ে।</p>
+<p><strong>1️⃣ Decorator কীভাবে লেখা হয়</strong><br>
+Decorator সবসময় <strong><code>@</code></strong> চিহ্ন দিয়ে লেখা হয়।<br>
+Example:</p>
+<pre><code>@decorator_name
+def function_name():
+    pass
+</code></pre>
+<p>👉 এখানে <code>@decorator_name</code> function-এর behaviour control করে।</p>
+<p><strong>2️⃣ Simple Python Example</strong></p>
+<pre><code>def my_decorator(func):
+    def wrapper():
+        print("Before function")
+        func()
+        print("After function")
+    return wrapper
+
+
+@my_decorator
+def say_hello():
+    print("Hello")
+
+
+say_hello()
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Before function
+Hello
+After function
+</code></pre>
+<p><strong>3️⃣ Odoo-তে কেন Decorator ব্যবহার করা হয়</strong><br>
+Odoo ORM system কে বোঝানোর জন্য decorator ব্যবহার করা হয়।</p>
+<p>Example:</p>
+<pre><code>@api.model
+@api.depends
+@api.onchange
+@api.constrains
+</code></pre>
+<p>এগুলো Odoo-কে বলে দেয় method <strong>কখন run হবে</strong>।<br>
+<strong>4️⃣ Example in Odoo</strong></p>
+<pre><code>from odoo import models, fields, api
+
+class Patient(models.Model):
+    _name = "hospital.patient"
+
+    age = fields.Integer()
+    category = fields.Char()
+
+    @api.onchange('age')
+    def _onchange_age(self):
+        if self.age &gt; 60:
+            self.category = "Senior"
+</code></pre>
+<p>👉 এখানে <code>@api.onchange</code> decorator বলছে:</p>
+<p><strong>age change হলে method run হবে।</strong></p>
+<p><strong>Odoo ORM lifecycle</strong></p>
+<pre><code>create()
+write()
+unlink()
+search()
+</code></pre>
+<p><strong>1️⃣ <code>@api.model</code> কী?</strong><br>
+Odoo তে <strong><code>@api.model</code></strong> হলো <strong>একটা decorator</strong>।</p>
+<ul>
+<li>
+<p>Decorator = <strong>একটা instruction Python function কে বোঝানোর জন্য</strong></p>
+</li>
+<li>
+<p><code>@api.model</code> বলে:<br>
+<strong>“এই method record specific নয়, এটা model level এ কাজ করবে”</strong></p>
+</li>
+</ul>
+<h1 id="️⃣-কবে-ব্যবহার-হয়">2️⃣ কবে ব্যবহার হয়?</h1>
+<ul>
+<li>
+<p>যখন method <strong>একটি record না ধরে</strong>, শুধু <strong>model এর উপর কাজ করবে</strong>।</p>
+</li>
+<li>
+<p>যেমন:</p>
+<ul>
+<li>
+<p>নতুন record তৈরি করার আগে কিছু value auto set করা</p>
+</li>
+<li>
+<p>default value generate করা</p>
+</li>
+<li>
+<p>utility method যা সব record এ use হতে পারে</p>
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>3️⃣ Example সহজ ভাষায়</strong></p>
+<pre><code>from odoo import models, fields, api
+
+class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+
+    name = fields.Char()
+    patient_id = fields.Char(default="New")
+
+    @api.model
+    def create(self, vals):
+        # create করার আগে কিছু কাজ
+        if vals.get('patient_id', 'New') == 'New':
+            vals['patient_id'] = self.env['ir.sequence'].next_by_code('hospital.patient') or 'New'
+        return super().create(vals)
+</code></pre>
+<p><strong>Explanation step by step:</strong></p>
+<p>1️⃣ <code>@api.model</code> → method টি <strong>model level</strong>।</p>
+<ul>
+<li>এখানে <strong>self</strong> হলো <strong>মডেলের object</strong>, কোনো specific record নয়।</li>
+</ul>
+<p>2️⃣ যখন আমরা <strong>new patient create করি</strong>, create() method call হয়।</p>
+<p>3️⃣ Decorator বলছে: <strong>“এই method new record তৈরি করার জন্য run হবে, এটা কোনো old record ধরবে না”</strong></p>
+<p>4️⃣ যদি <code>patient_id</code> New হয়, আমরা <strong>sequence থেকে ID generate</strong> করি।</p>
+<p>5️⃣ শেষে আমরা <code>super().create(vals)</code> দিয়ে original Odoo create method run করি।</p>
+<h1 id="️⃣-api.depends-কী">1️⃣ <code>@api.depends</code> কী?</h1>
+<p>Odoo তে <strong><code>@api.depends</code></strong> হলো <strong>decorator</strong>, যা বলে:</p>
+<blockquote>
+<p>“এই method একটি <strong>computed field</strong> update করবে যখন এই field-এর উপর নির্ভর করা অন্য field change হবে।”</p>
+</blockquote>
+<ul>
+<li>
+<p>decorator = method-এর “instruction”</p>
+</li>
+<li>
+<p>depends = কোন field change হলে method run হবে</p>
+</li>
+<li></li>
+</ul>
+<p>2️⃣ উদাহরণ</p>
+<p>ধরুন একটি <strong>hospital patient</strong> model আছে:</p>
+<pre><code>from odoo import models, fields, api
+
+class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+
+    price = fields.Float(string="Price")
+    quantity = fields.Integer(string="Quantity")
+    total = fields.Float(string="Total", compute="_compute_total")
+</code></pre>
+<ul>
+<li>
+<p>আমরা চাই <strong>total</strong> auto calculate হোক <strong>price × quantity</strong></p>
+</li>
+<li>
+<p>এর জন্য method লিখব:</p>
+</li>
+</ul>
+<pre><code>@api.depends('price', 'quantity')
+def _compute_total(self):
+    for rec in self:
+        rec.total = rec.price * rec.quantity
+</code></pre>
+<h1 id="️⃣-api.onchange-কী">1️⃣ <code>@api.onchange</code> কী?</h1>
+<p>Odoo-তে <strong><code>@api.onchange</code></strong> হলো decorator, যা বলে:</p>
+<blockquote>
+<p>“এই method <strong>UI-তে field change করলে</strong> auto run হবে এবং field update করবে।”</p>
+</blockquote>
+<ul>
+<li>
+<p>অন্যভাবে বললে: <strong>user form এ কোনো value change করলে কিছু logic চালানো।</strong></p>
+</li>
+<li>
+<p>এটি <strong>UI level</strong> কাজ করে, database তে save না হলেও।</p>
+</li>
+</ul>
+<p>2️⃣ উদাহরণ (Student-Friendly)</p>
+<p>ধরা যাক <strong>hospital patient</strong> model:</p>
+<pre><code>from odoo import models, fields, api
+
+class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+
+    age = fields.Integer(string="Age")
+    category = fields.Char(string="Category")
+</code></pre>
+<p>3️⃣ Method লিখা</p>
+<pre><code>@api.onchange('age')
+def _onchange_age(self):
+    if self.age &gt; 60:
+        self.category = "Senior"
+    else:
+        self.category = "Adult"
+</code></pre>
+<h1 id="️⃣-api.constrains-কী">1️⃣ <code>@api.constrains</code> কী?</h1>
+<p>Odoo তে <strong><code>@api.constrains</code></strong> হলো <strong>decorator</strong>, যা বলে:</p>
+<blockquote>
+<p>“এই method <strong>record save করার সময় validate/run হবে</strong>।<br>
+যদি condition fail হয়, তাহলে error দিবে এবং record save হবে না।”</p>
+</blockquote>
+<ul>
+<li>
+<p>এটা basically <strong>data validation</strong> জন্য ব্যবহার হয়।</p>
+</li>
+<li>
+<p><strong>UI তেও কাজ করে এবং backend তেও।</strong></p>
+</li>
+</ul>
+<p>2️⃣ উদাহরণ (Student-Friendly)</p>
+<p>ধরা যাক <strong>hospital patient</strong> model:</p>
+<pre><code>from odoo import models, fields, api
+from odoo.exceptions import ValidationError
+
+class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+
+    name = fields.Char(string="Name")
+    age = fields.Integer(string="Age")
+</code></pre>
+<p>আমরা চাই: <strong>Age 0 বা negative হতে পারবে না।</strong></p>
+<p>3️⃣ Constrain Method লিখা</p>
+<pre><code>@api.constrains('age')
+def _check_age(self):
+    for rec in self:
+        if rec.age &lt;= 0:
+            raise ValidationError("Age must be greater than 0")
+</code></pre>
+</div>
+</body>
+
+</html>

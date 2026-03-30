@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="ondelete-decorator">ondelete decorator</h1>
+<p>Odoo-তে <strong><code>@api.ondelete</code> decorator</strong> ব্যবহার করা হয় <strong>record delete হওয়ার আগে custom validation বা check করার জন্য</strong>।</p>
+<p>1️⃣ কেন <code>@api.ondelete</code> ব্যবহার করা হয়<br>
+ধরুন:</p>
+<ul>
+<li>Confirmed order delete করা যাবে না</li>
+<li>Active record delete করা যাবে না</li>
+<li>Important record protect করতে হবে<br>
+এই ধরনের rule apply করতে <strong><code>@api.ondelete</code></strong> ব্যবহার করা হয়।</li>
+</ul>
+<p>2️⃣ Basic Syntax</p>
+<pre><code>from odoo import models, api
+from odoo.exceptions import UserError
+
+class ModelName(models.Model):
+    _name = "model.name"
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_if_condition(self):
+        for rec in self:
+            if condition:
+                raise UserError("Delete not allowed!")
+</code></pre>
+<p>3️⃣ Simple Example<br>
+ধরুন <strong>confirmed order delete করা যাবে না</strong>।</p>
+<pre><code>from odoo import models, api
+from odoo.exceptions import UserError
+
+class SaleOrder(models.Model):
+    _inherit = "sale.order"
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_if_confirmed(self):
+
+        for rec in self:
+            if rec.state == "sale":
+                raise UserError("Confirmed orders cannot be deleted!")
+</code></pre>
+<p>5️⃣ <code>at_uninstall</code> Parameter</p>
+<pre><code>@api.ondelete(at_uninstall=False)
+</code></pre>
+<p>value -----------------------------------&gt; meaning<br>
+False -----------------------------------&gt; module uninstall সময় check হবে না<br>
+True -----------------------------------&gt; uninstall সময়ও check হবে</p>
+</div>
+</body>
+
+</html>

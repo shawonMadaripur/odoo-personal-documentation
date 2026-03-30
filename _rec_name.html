@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="rec_name">_rec_name</h1>
+<p>Odoo-তে <strong><code>_rec_name</code></strong> ব্যবহার করা হয় কোন field <strong>record-এর display name হবে</strong> সেটি নির্ধারণ করার জন্য।<br>
+Default ভাবে Odoo <strong><code>name</code> field</strong> ব্যবহার করে।</p>
+<p><strong>1️⃣ Basic Example</strong></p>
+<pre><code>from odoo import models, fields
+
+class HospitalDoctor(models.Model):
+    _name = "hospital.doctor"
+    _rec_name = "doctor_code"
+
+    doctor_code = fields.Char(string="Doctor Code")
+    name = fields.Char(string="Doctor Name")
+</code></pre>
+<p><strong>2️⃣ Without <code>_rec_name</code></strong></p>
+<pre><code>class HospitalDoctor(models.Model):
+    _name = "hospital.doctor"
+
+    name = fields.Char()
+</code></pre>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="ir.rule">ir.rule</h1>
+<p>Odoo-তে <strong><code>ir.rule</code> (Record Rule)</strong> ব্যবহার করা হয় <strong>database record level security control করার জন্য</strong>।</p>
+<p>1️⃣ কেন <code>ir.rule</code> ব্যবহার করা হয়<br>
+<code>ir.rule</code> ব্যবহার করা হয় যাতে:</p>
+<pre><code>User কোন record দেখতে পারবে
+User কোন record edit করতে পারবে
+User কোন record delete করতে পারবে
+</code></pre>
+<p>অর্থাৎ <strong>record level restriction</strong>।</p>
+<p>2️⃣ Simple Example<br>
+ধরুন hospital system আছে।<br>
+Doctor যেন <strong>শুধু নিজের patient দেখতে পারে</strong>।</p>
+<pre><code>&lt;record id="doctor_patient_rule" model="ir.rule"&gt;
+    &lt;field name="name"&gt;Doctor Own Patient&lt;/field&gt;
+    &lt;field name="model_id" ref="school.model_hospital_management"/&gt;
+    &lt;field name="domain_force"&gt;[('doctor_id','=',user.id)]&lt;/field&gt;
+&lt;/record&gt;
+</code></pre>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="user-error">user error</h1>
+<p>Odoo-তে <strong><code>UserError</code></strong> ব্যবহার করা হয় <strong>user-কে friendly message দেখানোর জন্য যখন কোনো business rule ভাঙে</strong>।</p>
+<p>1️⃣ Basic Syntax</p>
+<pre><code>from odoo.exceptions import UserError
+</code></pre>
+<p>তারপর:</p>
+<pre><code>raise UserError("Your message here")
+</code></pre>
+<p>2️⃣ Simple Example<br>
+ধরুন <strong>confirmed order delete করা যাবে না</strong>।</p>
+<pre><code>from odoo import models
+from odoo.exceptions import UserError
+
+class SaleOrder(models.Model):
+    _inherit = "sale.order"
+
+    def unlink(self):
+
+        for rec in self:
+            if rec.state == "confirmed":
+                raise UserError("Confirmed orders cannot be deleted!")
+
+        return super().unlink()
+</code></pre>
+<p>3️⃣ Example in Button Action</p>
+<pre><code>def action_confirm(self):
+
+    if not self.partner_id:
+        raise UserError("Please select a customer first!")
+
+    self.state = "confirmed"
+</code></pre>
+<p>4️⃣ Example in <code>create()</code></p>
+<pre><code>@api.model
+def create(self, vals):
+
+    if not vals.get('name'):
+        raise UserError("Name is required!")
+
+    return super().create(vals)
+</code></pre>
+<p>5️⃣ Example in <code>write()</code></p>
+<pre><code>def write(self, vals):
+
+    if 'price' in vals and vals['price'] &lt;= 0:
+        raise UserError("Price must be greater than zero!")
+
+    return super().write(vals)
+</code></pre>
+</div>
+</body>
+
+</html>

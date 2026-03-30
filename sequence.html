@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="sequence">sequence</h1>
+<p>Odoo-তে <strong>sequence</strong> ব্যবহার করা হয় <strong>automatic unique number generate করার জন্য</strong>।</p>
+<p><strong>2️⃣ Step 1 — XML এ Sequence তৈরি</strong><br>
+data/sequence.xml</p>
+<pre><code>&lt;odoo&gt;
+    &lt;record id="seq_hospital_patient" model="ir.sequence"&gt;
+        &lt;field name="name"&gt;Patient Sequence&lt;/field&gt;
+        &lt;field name="code"&gt;hospital.patient&lt;/field&gt;
+        &lt;field name="prefix"&gt;PAT&lt;/field&gt;
+        &lt;field name="padding"&gt;4&lt;/field&gt;
+        &lt;field name="number_next"&gt;1&lt;/field&gt;
+    &lt;/record&gt;
+&lt;/odoo&gt;
+</code></pre>
+<p><strong>3️⃣ Step 2 — Model এ Field তৈরি</strong></p>
+<pre><code>from odoo import models, fields, api
+
+class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+
+    name = fields.Char()
+    patient_id = fields.Char(string="Patient ID", readonly=True, copy=False, default="New")
+</code></pre>
+<p><strong>4️⃣ Step 3 — <code>create()</code> Method Override</strong></p>
+<pre><code>@api.model
+def create(self, vals):
+    if vals.get('patient_id', 'New') == 'New':
+        vals['patient_id'] = self.env['ir.sequence'].next_by_code('hospital.patient') or 'New'
+    return super().create(vals)
+</code></pre>
+<p><strong>copy=False</strong><br>
+can’t duplicate the record.</p>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="one2many-relationship">one2many relationship</h1>
+<p>2️⃣ Step 1 — Parent Model</p>
+<pre><code>from odoo import models, fields
+
+class HospitalDoctor(models.Model):
+    _name = "hospital.doctor"
+
+    name = fields.Char(string="Doctor Name")
+
+    patient_ids = fields.One2many(
+        'hospital.patient',   # child model
+        'doctor_id',          # field in child model
+        string="Patients"
+    )
+</code></pre>
+<p>3️⃣ Step 2 — Child Model</p>
+<pre><code>from odoo import models, fields
+
+class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+
+    name = fields.Char(string="Patient Name")
+
+    doctor_id = fields.Many2one(
+        'hospital.doctor',
+        string="Doctor"
+    )
+</code></pre>
+<p>4️⃣ XML View Example</p>
+<pre><code>&lt;field name="patient_ids"&gt;
+    &lt;tree editable="bottom"&gt;
+        &lt;field name="name"/&gt;
+    &lt;/tree&gt;
+&lt;/field&gt;
+</code></pre>
+</div>
+</body>
+
+</html>

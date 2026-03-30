@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="create-method">create method</h1>
+<p>Odoo-তে <strong><code>create()</code> method</strong> ব্যবহার করা হয় <strong>নতুন record database-এ তৈরি করার জন্য</strong>।</p>
+<p>2️⃣ Basic Syntax</p>
+<pre><code>def create(self, vals):
+    return super().create(vals)
+</code></pre>
+<p>3️⃣ Simple Example</p>
+<pre><code>from odoo import models
+
+class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+
+    def create(self, vals):
+
+        print("Creating patient:", vals)
+
+        record = super().create(vals)
+
+        return record
+</code></pre>
+<p>Example <code>vals</code>:</p>
+<pre><code>{
+    'name': 'Rahim',
+    'age': 25
+}
+</code></pre>
+<p>value will store in dictionary.</p>
+<p>4️⃣ Example 2 — Auto Sequence<br>
+ধরুন record create হলে <strong>auto ID generate হবে</strong>।</p>
+<pre><code>from odoo import models, fields, api
+
+class HospitalPatient(models.Model):
+    _name = "hospital.patient"
+
+    name = fields.Char(default="New")
+
+    @api.model
+    def create(self, vals):
+
+        if vals.get('name', 'New') == 'New':
+            vals['name'] = self.env['ir.sequence'].next_by_code('hospital.patient') or 'New'
+
+        return super().create(vals)
+</code></pre>
+<p>5️⃣ Example 3 — Validation<br>
+ধরুন <strong>age negative হলে record create হবে না</strong>।</p>
+<pre><code>from odoo.exceptions import UserError
+
+@api.model
+def create(self, vals):
+
+    if vals.get('age', 0) &lt; 0:
+        raise UserError("Age cannot be negative")
+
+    return super().create(vals)
+</code></pre>
+<p>6️⃣ Important Rules<br>
+1️⃣ Always return super()</p>
+<pre><code>return super().create(vals)
+</code></pre>
+</div>
+</body>
+
+</html>

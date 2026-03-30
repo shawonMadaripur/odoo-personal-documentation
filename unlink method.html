@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="unlink-method">unlink method</h1>
+<p>Odoo-তে <strong><code>unlink()</code> method</strong> ব্যবহার করা হয় <strong>database থেকে record delete করার জন্য</strong>।<br>
+2️⃣ Basic Syntax</p>
+<pre><code>def unlink(self):
+    return super().unlink()
+</code></pre>
+<p>3️⃣ Simple Example<br>
+ধরুন আপনি চাইছেন <strong>Admin ছাড়া কেউ Doctor delete করতে পারবে না</strong>।</p>
+<pre><code>from odoo import models
+from odoo.exceptions import AccessError
+
+class HospitalDoctor(models.Model):
+    _name = "hospital.doctor"
+
+    def unlink(self):
+
+        if not self.env.user.has_group('base.group_system'):
+            raise AccessError("You cannot delete this record!")
+
+        return super().unlink()
+</code></pre>
+<p>4️⃣ Example 2 — Status Check<br>
+ধরুন <strong>confirmed order delete করা যাবে না</strong>।</p>
+<pre><code>from odoo import models
+from odoo.exceptions import UserError
+
+class SaleOrder(models.Model):
+    _inherit = "sale.order"
+
+    def unlink(self):
+
+        for rec in self:
+            if rec.state == "confirmed":
+                raise UserError("Confirmed orders cannot be deleted!")
+
+        return super().unlink()
+</code></pre>
+<p>6️⃣ Important Rule<br>
+Always call:</p>
+<pre><code>return super().unlink()
+</code></pre>
+</div>
+</body>
+
+</html>
